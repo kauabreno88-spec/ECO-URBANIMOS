@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia Contábil CPC</title>
+<meta name="description" content="Guia de lançamentos contábeis com base nas normas CPC, com variações por nicho de empresa.">
+<meta name="theme-color" content="#005A32">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Guia CPC">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#005A32; --verde2:#0b7a47; --lima:#B8C429; --marrom:#502118; --laranja:#FF7800;
+  --bg:#f4f6f1; --card:#fff; --tx:#1d2a22; --mut:#5f6f65; --ln:#e1e7de;
+  --deb:#005A32; --cre:#b34700; --raio:14px;
+  --sombra:0 1px 2px rgba(0,40,20,.06),0 4px 14px rgba(0,40,20,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer}
+a{color:var(--verde)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* topo */
+header{background:linear-gradient(135deg,var(--verde) 0%,#00432a 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 18px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(184,196,41,.35),transparent 70%)}
+.marca{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.marca .logo{width:38px;height:38px;border-radius:10px;background:var(--lima);color:var(--verde);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px}
+.marca h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.3px}
+.marca small{display:block;font-size:11.5px;opacity:.8;font-weight:500}
+nav.abas{display:none;margin-left:auto;gap:4px}
+nav.abas button{background:transparent;border:0;color:#fff;opacity:.75;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
+nav.abas button.on{background:rgba(255,255,255,.16);opacity:1}
+.busca{position:relative;margin-top:14px;z-index:1}
+.busca input{width:100%;border:0;border-radius:14px;padding:15px 44px 15px 46px;font:500 16px Montserrat,system-ui,sans-serif;color:var(--tx);box-shadow:0 6px 20px rgba(0,0,0,.18);outline:none}
+.busca input:focus{box-shadow:0 0 0 3px var(--lima),0 6px 20px rgba(0,0,0,.18)}
+.busca .lupa{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;opacity:.5}
+.busca .limpar{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#eef2ec;border-radius:50%;width:30px;height:30px;color:var(--mut);display:none}
+.sugest{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;position:relative;z-index:1}
+.sugest button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:500}
+
+/* filtros */
+.filtros{position:sticky;top:0;z-index:20;background:rgba(244,246,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.linha{display:flex;gap:8px;align-items:center;padding:10px 0 0}
+.linha:last-child{padding-bottom:10px}
+.rotulo{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);flex:0 0 auto}
+.rolar{display:flex;gap:6px;overflow-x:auto;min-width:0;flex:1;scrollbar-width:none;padding:2px 0}
+.rolar::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--ln);background:#fff;color:var(--tx);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.chip.reg.on{background:var(--marrom);border-color:var(--marrom)}
+.chip.cat.on{background:var(--lima);border-color:var(--lima);color:var(--verde)}
+select.sel{display:none}
+
+/* conteúdo */
+main{padding:16px 0 30px}
+.info{font-size:13px;color:var(--mut);margin:2px 0 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.grade{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card{background:var(--card);border-radius:var(--raio);box-shadow:var(--sombra);padding:16px;border:1px solid transparent;cursor:pointer;transition:transform .12s,border-color .12s}
+.card:hover{border-color:#cfdccb;transform:translateY(-1px)}
+.card .topo{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card h3{margin:0 0 4px;font-size:15.5px;line-height:1.3;font-weight:700}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.3px;padding:3px 8px;border-radius:6px;background:#eef3ea;color:var(--verde);text-transform:uppercase;white-space:nowrap}
+.tag.nicho{background:#fff1e3;color:#a14b00;white-space:normal}
+.tag.rev{background:#f6e7e4;color:var(--marrom)}
+.etapa{margin-top:10px}
+.etapa .en{font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.lanc{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:13.5px;background:#f8faf6;border:1px solid var(--ln);border-radius:10px;padding:8px 10px}
+.pt{display:flex;gap:8px;align-items:baseline;padding:2px 0;line-height:1.35}
+.pt .dc{font-weight:800;width:16px;flex:0 0 16px}
+.pt.D .dc{color:var(--deb)} .pt.C .dc{color:var(--cre)}
+.pt.C{padding-left:14px}
+.pt .cn{flex:1;font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:13.5px}
+.pt .gr{font-family:Montserrat,system-ui,sans-serif;font-size:10px;font-weight:700;color:var(--mut);background:#fff;border:1px solid var(--ln);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.pt.nota .dc{color:var(--mut)}
+.var{margin-top:10px;border-left:4px solid var(--laranja);background:#fff8f0;border-radius:0 10px 10px 0;padding:9px 11px}
+.var .vt{font-size:11.5px;font-weight:800;color:#a14b00;text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px}
+.var p{margin:0 0 6px;font-size:13px;line-height:1.45}
+.rodape{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.mini{font-size:11.5px;color:var(--mut)}
+.cpcb{font-size:11px;font-weight:700;border-radius:6px;padding:3px 7px;background:#e9f0d0;color:#3d4a00;border:0}
+.vazio{text-align:center;padding:40px 10px;color:var(--mut)}
+.secao{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--verde);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.secao::after{content:"";flex:1;height:1px;background:var(--ln)}
+
+/* detalhe */
+.veu{position:fixed;inset:0;background:rgba(10,25,15,.45);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.veu.on{display:flex}
+.folha{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));animation:sobe .2s ease}
+@keyframes sobe{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+.folha .fx{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:sticky;top:-18px;background:#fff;padding:8px 0 10px;margin-top:-8px;z-index:2}
+.folha h2{font-size:19px;margin:6px 0 0;line-height:1.25}
+.fechar{border:0;background:#eef2ec;border-radius:50%;width:36px;height:36px;font-size:18px;flex:0 0 36px}
+.bloco{margin-top:16px}
+.bloco h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut)}
+.bloco p{margin:0;line-height:1.55;font-size:14.5px}
+.exemplo{background:#f0f6ea;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn{border:1px solid var(--ln);background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13.5px}
+.btn.pri{background:var(--verde);color:#fff;border-color:var(--verde)}
+.varl{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-top:8px}
+.varl.sel{border-color:var(--laranja);background:#fff8f0}
+.varl b{font-size:13px}
+.varl p{margin:4px 0 6px;font-size:13.5px;line-height:1.5}
+
+/* normas */
+.norma{background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);margin-bottom:10px;overflow:hidden}
+.norma summary{list-style:none;padding:14px 16px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.norma summary::-webkit-details-marker{display:none}
+.norma .cod{font-weight:800;color:var(--verde);min-width:86px;font-size:14px}
+.norma .nm{flex:1;font-weight:600;font-size:14px;line-height:1.3}
+.norma .corpo{padding:0 16px 16px;border-top:1px solid var(--ln)}
+.norma .corpo p{line-height:1.55;font-size:14px}
+.norma ul{margin:6px 0 10px;padding-left:20px}
+.norma li{margin:4px 0;line-height:1.5;font-size:14px}
+.norma.destaque{box-shadow:0 0 0 2px var(--laranja),var(--sombra)}
+.relac{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.relac button{border:1px solid var(--ln);background:#f8faf6;border-radius:8px;padding:6px 9px;font-size:12.5px;font-weight:600;text-align:left}
+
+/* regras */
+.regras{display:grid;gap:12px}
+.rbox{background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);padding:16px}
+.rbox h3{margin:0 0 8px;font-size:16px}
+.rbox p,.rbox li{font-size:14px;line-height:1.55}
+table.nat{width:100%;border-collapse:collapse;font-size:14px}
+table.nat th,table.nat td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--ln)}
+table.nat th{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+.up{color:var(--deb);font-weight:700}.dn{color:var(--cre);font-weight:700}
+
+/* navegação inferior (celular) */
+.bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ln);display:flex;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+.bnav button{flex:1;border:0;background:none;padding:9px 0 8px;font-size:11px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}
+.bnav button svg{width:22px;height:22px}
+.bnav button.on{color:var(--verde)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.aviso{font-size:11.5px;color:var(--mut);text-align:center;padding:20px 10px 10px;line-height:1.5}
+
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .bnav{display:none}
+  nav.abas{display:flex}
+  .grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .folha{border-radius:20px;margin:auto;max-height:88vh}
+  .veu{align-items:center;padding:20px}
+  .regras{grid-template-columns:1fr 1fr}
+  .toast{bottom:30px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="marca">
+      <div class="logo">CPC</div>
+      <div><h1>Guia Contábil CPC</h1><small>Lançamentos, normas e variações por nicho</small></div>
+      <nav class="abas" id="abasTopo">
+        <button data-aba="lanc">Lançamentos</button>
+        <button data-aba="normas">Normas CPC</button>
+        <button data-aba="regras">Como pensar</button>
+        <button data-aba="fav">Favoritos</button>
+      </nav>
+    </div>
+    <div class="busca">
+      <svg class="lupa" viewBox="0 0 24 24" fill="none" stroke="#1d2a22" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" placeholder="Ex.: recebimento de cliente, folha, venda de lote…" aria-label="Pesquisar">
+      <button class="limpar" id="limpar" aria-label="Limpar">✕</button>
+    </div>
+    <div class="sugest" id="sugest"></div>
+  </div>
+</header>
+
+<div class="filtros" id="filtros">
+  <div class="wrap">
+    <div class="linha"><span class="rotulo">Nicho</span><div class="rolar" id="nichos"></div></div>
+    <div class="linha"><span class="rotulo">Regime</span><div class="rolar" id="regimes"></div></div>
+    <div class="linha" id="linhaCat"><span class="rotulo">Tema</span><div class="rolar" id="cats"></div></div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<div class="veu" id="veu"><div class="folha" id="folha"></div></div>
+<div class="toast" id="toast"></div>
+
+<nav class="bnav" id="bnav">
+  <button data-aba="lanc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 4-4"/></svg>Lançamentos</button>
+  <button data-aba="normas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5M8 13h8M8 17h6"/></svg>Normas CPC</button>
+  <button data-aba="regras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Como pensar</button>
+  <button data-aba="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Favoritos</button>
+</nav>
+
+<script src="dados/lancamentos.js?v=1"></script>
+<script src="dados/cpcs.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
